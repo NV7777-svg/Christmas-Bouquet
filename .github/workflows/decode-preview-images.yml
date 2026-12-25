@@ -1,0 +1,27 @@
+name: decode-preview-images
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode preview PNGs
+        run: |
+          mkdir -p images
+          for f in web-gift web-bouquet terminal-bouquet; do
+            base64 -d .upload_b64/$f.png.b64 > images/$f.png
+          done
+          file images/*.png
+          sha256sum images/*.png
+      - name: Commit decoded images and remove staging files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r -q .upload_b64
+          git rm -q .github/workflows/decode-preview-images.yml
+          git add images/web-gift.png images/web-bouquet.png images/terminal-bouquet.png
+          git commit -m "Add preview images (decoded from base64 staging)"
+          git push
