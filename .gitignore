@@ -1,0 +1,33 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments & local config
+.venv/
+venv/
+env/
+.env
+.env.*
+*.env
+
+# Secrets & certificates
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+credentials.*
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
